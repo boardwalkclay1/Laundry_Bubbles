@@ -3,7 +3,7 @@ import {
   verifyToken,
   hashPassword,
   verifyPassword
-} from "./js/auth.js";
+} from "./auth.js";
 
 export default {
   async fetch(request, env) {
