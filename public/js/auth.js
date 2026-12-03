@@ -1,41 +1,90 @@
-<script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const JWT_SECRET = "CHANGE_THIS_TO_A_LONG_SECRET";
 
-    const SUPABASE_URL = "https://iorpijdiswctyawndzna.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvcnBpamRpc3djdHlhd25kem5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYyMDU0NTUsImV4cCI6MjA4MTc4MTQ1NX0.Wv0P82zsthA7vr5yw2thWwmHE8aG-lX5qku9iriA5rM";
+function base64url(input) {
+  return btoa(input)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
 
-    export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+async function signJWT(payload) {
+  const header = {
+    alg: "HS256",
+    typ: "JWT"
+  };
 
-    // LOGIN FUNCTION
-    export async function login(email, password) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email,
-            password
-        });
+  const encoder = new TextEncoder();
 
-        if (error) {
-            alert(error.message);
-            return false;
-        }
+  const headerEncoded = base64url(JSON.stringify(header));
+  const payloadEncoded = base64url(JSON.stringify(payload));
 
-        window.location.href = "client.html";
-        return true;
+  const data = `${headerEncoded}.${payloadEncoded}`;
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(JWT_SECRET),
+    {
+      name: "HMAC",
+      hash: "SHA-256"
+    },
+    false,
+    ["sign"]
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(data)
+  );
+
+  const signatureBase64 = base64url(
+    String.fromCharCode(...new Uint8Array(signature))
+  );
+
+  return `${data}.${signatureBase64}`;
+}
+
+export async function createToken(user) {
+  return signJWT({
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    exp: Math.floor(Date.now() / 1000) + 604800
+  });
+}
+
+export async function verifyToken(token) {
+  try {
+    const [, payload] = token.split(".");
+
+    const decoded = JSON.parse(
+      atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+    );
+
+    if (decoded.exp < Math.floor(Date.now() / 1000)) {
+      return null;
     }
 
-    // SIGNUP FUNCTION
-    export async function signup(email, password) {
-        const { data, error } = await supabase.auth.signUp({
-            email,
-            password
-        });
+    return decoded;
+  } catch {
+    return null;
+  }
+}
 
-        if (error) {
-            alert(error.message);
-            return false;
-        }
+export async function hashPassword(password) {
+  const encoder = new TextEncoder();
 
-        alert("Account created! Please log in.");
-        window.location.href = "login.html";
-        return true;
-    }
-</script>
+  const hashBuffer = await crypto.subtle.digest(
+    "SHA-256",
+    encoder.encode(password)
+  );
+
+  return Array.from(new Uint8Array(hashBuffer))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+export async function verifyPassword(password, hash) {
+  const passwordHash = await hashPassword(password);
+  return passwordHash === hash;
+}
