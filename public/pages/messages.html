@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Washer Dashboard | Laundry Bubbles</title>
+
+<meta property="og:title" content="Laundry Bubbles Washer Dashboard">
+<meta property="og:description" content="Manage requests, orders, earnings and customer communication.">
+<meta property="og:image" content="../../img/bubbles-logo.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../img/bubbles-logo.jpg">
+
+<link rel="stylesheet" href="./css/washer.css">
+
+</head>
+
+<body>
+
+<div class="bubbles">
+
+    <div class="bubble bubble-up-1"></div>
+    <div class="bubble bubble-up-2"></div>
+    <div class="bubble bubble-up-3"></div>
+    <div class="bubble bubble-up-4"></div>
+
+    <div class="bubble bubble-down-1"></div>
+    <div class="bubble bubble-down-2"></div>
+    <div class="bubble bubble-down-3"></div>
+
+</div>
+
+<header class="washer-header">
+
+    <a class="brand" href="washer-dashboard.html">
+
+        <img
+            src="../../img/bubbles-logo.jpg"
+            alt="Laundry Bubbles">
+
+        <div>
+
+            <h2>
+                Laundry Bubbles
+            </h2>
+
+            <p>
+                Washer Dashboard
+            </p>
+
+        </div>
+
+    </a>
+
+    <nav class="dashboard-nav">
+
+        <a href="washer-incoming.html" class="btn-primary">
+            Requests
+        </a>
+
+        <a href="washer-active-loads.html" class="btn-primary">
+            Active Loads
+        </a>
+
+        <a href="washer-orders.html" class="btn-primary">
+            Orders
+        </a>
+
+        <a href="../client/inbox.html" class="btn-primary">
+            Messages
+        </a>
+
+        <a href="washer-settings.html" class="btn-primary">
+            Settings
+        </a>
+
+    </nav>
+
+</header>
+
+<section class="glass-card dashboard-hero">
+
+    <h1 id="washerName">
+        Loading...
+    </h1>
+
+    <p id="washerEmail">
+    </p>
+
+    <p id="verificationStatus">
+    </p>
+
+    <p>
+
+        Accept requests, manage active loads,
+        monitor earnings, communicate with clients
+        and grow your laundry business.
+
+    </p>
+
+</section>
+
+<section class="dashboard-stats">
+
+    <a href="washer-incoming.html" class="washer-card">
+
+        <h3>
+            Available Orders
+        </h3>
+
+        <span id="availableOrders">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-active-loads.html" class="washer-card">
+
+        <h3>
+            Active Loads
+        </h3>
+
+        <span id="activeLoads">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Today's Earnings
+        </h3>
+
+        <span id="todayEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-reviews.html" class="washer-card">
+
+        <h3>
+            Rating
+        </h3>
+
+        <span id="washerRating">
+            --
+        </span>
+
+    </a>
+
+</section>
+
+<section class="dashboard-stats">
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Weekly Earnings
+        </h3>
+
+        <span id="weekEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Monthly Earnings
+        </h3>
+
+        <span id="monthEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Annual Earnings
+        </h3>
+
+        <span id="yearEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-reviews.html" class="washer-card">
+
+        <h3>
+            Reviews
+        </h3>
+
+        <span id="reviewCount">
+            --
+        </span>
+
+    </a>
+
+</section>
+
+<section class="washer-grid">
+
+    <a href="washer-map.html" class="washer-card">
+
+        <h3>
+            Pickup Map
+        </h3>
+
+        <p>
+            Browse nearby orders.
+        </p>
+
+    </a>
+
+    <a href="washer-incoming.html" class="washer-card">
+
+        <h3>
+            Incoming Orders
+        </h3>
+
+        <p>
+            New customer requests waiting for review.
+        </p>
+
+    </a>
+
+    <a href="washer-active-loads.html" class="washer-card">
+
+        <h3>
+            Active Loads
+        </h3>
+
+        <p>
+            Laundry currently being processed.
+        </p>
+
+    </a>
+
+    <a href="washer-orders.html" class="washer-card">
+
+        <h3>
+            Order History
+        </h3>
+
+        <p>
+            View completed and cancelled orders.
+        </p>
+
+    </a>
+
+    <a href="washer-profile.html" class="washer-card">
+
+        <h3>
+            Public Profile
+        </h3>
+
+        <p>
+            Manage customer-facing profile.
+        </p>
+
+    </a>
+
+    <a href="washer-services.html" class="washer-card">
+
+        <h3>
+            Services & Pricing
+        </h3>
+
+        <p>
+            Configure laundry services and pricing.
+        </p>
+
+    </a>
+
+    <a href="washer-location.html" class="washer-card">
+
+        <h3>
+            Location & Radius
+        </h3>
+
+        <p>
+            Service area and pickup radius.
+        </p>
+
+    </a>
+
+    <a href="washer-availability.html" class="washer-card">
+
+        <h3>
+            Availability
+        </h3>
+
+        <p>
+            Set working hours.
+        </p>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Earnings
+        </h3>
+
+        <p>
+            Daily, weekly, monthly and annual revenue.
+        </p>
+
+    </a>
+
+    <a href="washer-reviews.html" class="washer-card">
+
+        <h3>
+            Reviews
+        </h3>
+
+        <p>
+            Customer feedback and ratings.
+        </p>
+
+    </a>
+
+    <a href="washer-verification.html" class="washer-card">
+
+        <h3>
+            Verification
+        </h3>
+
+        <p>
+            Identity and account verification.
+        </p>
+
+    </a>
+
+    <a href="washer-settings.html" class="washer-card">
+
+        <h3>
+            Settings
+        </h3>
+
+        <p>
+            Profile, payouts, security, notifications
+            and account management.
+        </p>
+
+    </a>
+
+</section>
+
+<script src="./js/washer.js"></script>
+
+<script>
+document.addEventListener(
+    "DOMContentLoaded",
+    washerLoadDashboard
+);
+</script>
+
+</body>
+</html>
