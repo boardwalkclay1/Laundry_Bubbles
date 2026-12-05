@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Reviews | Laundry Bubbles</title>
+
+<meta property="og:title"
+content="Laundry Bubbles Reviews">
+
+<meta property="og:description"
+content="Leave reviews and ratings for completed orders.">
+
+<meta property="og:image"
+content="img/bubbles-logo.jpg">
+
+<link rel="icon"
+href="img/bubbles-logo.jpg">
+
+<link rel="stylesheet"
+href="css/messages.css">
+
+</head>
+
+<body>
+
+<div class="bubbles">
+
+<div class="bubble bubble-up-1"></div>
+<div class="bubble bubble-up-2"></div>
+<div class="bubble bubble-up-3"></div>
+
+<div class="bubble bubble-down-1"></div>
+<div class="bubble bubble-down-2"></div>
+
+</div>
+
+<header class="messages-header">
+
+<a class="brand" href="/">
+
+<img
+src="img/bubbles-logo.jpg">
+
+<div>
+
+<h2>
+Laundry Bubbles
+</h2>
+
+<p>
+Reviews & Ratings
+</p>
+
+</div>
+
+</a>
+
+</header>
+
+<section class="glass-card">
+
+<h1>
+Leave A Review
+</h1>
+
+<p>
+
+Rate your experience,
+provide feedback,
+and help build trust
+within the platform.
+
+</p>
+
+</section>
+
+<section class="glass-card">
+
+<form
+id="reviewForm">
+
+<label>
+
+Rating
+
+</label>
+
+<select
+id="reviewRating">
+
+<option value="5">
+★★★★★
+</option>
+
+<option value="4">
+★★★★☆
+</option>
+
+<option value="3">
+★★★☆☆
+</option>
+
+<option value="2">
+★★☆☆☆
+</option>
+
+<option value="1">
+★☆☆☆☆
+</option>
+
+</select>
+
+<textarea
+
+id="reviewNotes"
+
+placeholder="
+Share details about your experience.
+">
+
+</textarea>
+
+<button
+class="btn-primary"
+type="submit">
+
+Submit Review
+
+</button>
+
+</form>
+
+</section>
+
+<section
+id="reviewHistory"
+class="client-grid">
+
+</section>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/reviews.js"></script>
+
+</body>
+</html>
