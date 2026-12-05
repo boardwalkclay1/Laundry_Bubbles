@@ -1,74 +1,103 @@
 const Payments = {
 
-    async createPayment(
-        orderId
-    ){
+    async init() {
 
-        const response =
-            await API.post(
-                "/api/payments/create",
-                {
-                    order_id:
-                        orderId
-                }
+        await Payments.loadSummary();
+
+        await Payments.loadHistory();
+
+    },
+
+    async loadSummary() {
+
+        const data =
+            await API.get(
+                "/api/payments/summary"
             );
 
-        return response;
+        document
+            .getElementById(
+                "totalSpent"
+            )
+            .textContent =
+                `$${data.total_spent || 0}`;
+
+        document
+            .getElementById(
+                "completedPayments"
+            )
+            .textContent =
+                data.completed || 0;
+
+        document
+            .getElementById(
+                "pendingPayments"
+            )
+            .textContent =
+                data.pending || 0;
 
     },
 
-    async openPaypalLink(
-        orderId
-    ){
+    async loadHistory() {
 
-        const payment =
-            await Payments
-                .createPayment(
-                    orderId
-                );
+        const data =
+            await API.get(
+                "/api/payments/history"
+            );
 
-        if (
-            payment.approval_url
-        ){
+        const container =
+            document.getElementById(
+                "paymentHistoryList"
+            );
 
-            window.location.href =
-                payment.approval_url;
+        if(!container) return;
 
-        }
+        container.innerHTML = "";
 
-    },
+        data.payments.forEach(
+            payment => {
 
-    async completePayment(
-        paymentId,
-        payerId
-    ){
+                container.innerHTML += `
 
-        return API.post(
-            "/api/payments/complete",
-            {
-                paymentId,
-                payerId
+                <div class="client-card">
+
+                    <h3>
+
+                        $${payment.gross_amount}
+
+                    </h3>
+
+                    <p>
+
+                        ${payment.status}
+
+                    </p>
+
+                    <p>
+
+                        Platform Fee:
+                        $${payment.platform_fee}
+
+                    </p>
+
+                    <small>
+
+                        ${payment.created_at}
+
+                    </small>
+
+                </div>
+
+                `;
+
             }
-        );
-
-    },
-
-    async getHistory(){
-
-        return API.get(
-            "/api/payments/history"
-        );
-
-    },
-
-    async getReceipt(
-        paymentId
-    ){
-
-        return API.get(
-            `/api/payments/${paymentId}`
         );
 
     }
 
 };
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => Payments.init()
+);
