@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notifications | Laundry Bubbles</title>
+
+<meta property="og:title" content="Laundry Bubbles Notifications">
+<meta property="og:description" content="Orders, messages, earnings, reviews and account activity.">
+<meta property="og:image" content="img/bubbles-logo.jpg">
+
+<link rel="icon" href="img/bubbles-logo.jpg">
+
+<link rel="stylesheet" href="css/messages.css">
+
+</head>
+
+<body>
+
+<div class="bubbles">
+
+<div class="bubble bubble-up-1"></div>
+<div class="bubble bubble-up-2"></div>
+<div class="bubble bubble-up-3"></div>
+
+<div class="bubble bubble-down-1"></div>
+<div class="bubble bubble-down-2"></div>
+
+</div>
+
+<header class="messages-header">
+
+<a class="brand" href="/">
+
+<img
+src="img/bubbles-logo.jpg">
+
+<div>
+
+<h2>Laundry Bubbles</h2>
+
+<p>Notification Center</p>
+
+</div>
+
+</a>
+
+</header>
+
+<section class="glass-card">
+
+<h1>
+Notifications
+</h1>
+
+<p>
+
+Stay updated with new orders,
+messages, reviews, payments,
+verification updates and platform announcements.
+
+</p>
+
+</section>
+
+<section class="dashboard-stats">
+
+<div class="client-card">
+
+<h3>
+Unread
+</h3>
+
+<span
+id="unreadCount">
+
+--
+
+</span>
+
+</div>
+
+<div class="client-card">
+
+<h3>
+Messages
+</h3>
+
+<span
+id="messageCount">
+
+--
+
+</span>
+
+</div>
+
+<div class="client-card">
+
+<h3>
+Orders
+</h3>
+
+<span
+id="orderNotificationCount">
+
+--
+
+</span>
+
+</div>
+
+<div class="client-card">
+
+<h3>
+Payments
+</h3>
+
+<span
+id="paymentNotificationCount">
+
+--
+
+</span>
+
+</div>
+
+</section>
+
+<section
+id="notificationsList"
+class="client-grid">
+
+</section>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/notifications.js"></script>
+
+</body>
+</html>
