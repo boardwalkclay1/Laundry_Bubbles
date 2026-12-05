@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create Account | Laundry Bubbles</title>
+
+<link rel="icon" href="/img/bubbles-logo.jpg">
+<link rel="stylesheet" href="./css/auth.css">
+</head>
+<body>
+
+<div class="register-card">
+
+    <img src="/img/bubbles-logo.jpg" class="logo">
+
+    <h1>Create Account</h1>
+
+    <form id="registerForm">
+
+        <input
+            type="text"
+            id="firstName"
+            placeholder="First Name"
+            required>
+
+        <input
+            type="text"
+            id="lastName"
+            placeholder="Last Name"
+            required>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            required>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required>
+
+        <select id="role">
+
+            <option value="client">
+                Client
+            </option>
+
+            <option value="washer">
+                Washer
+            </option>
+
+            <option value="partner">
+                Partner
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Create Account
+        </button>
+
+    </form>
+
+    <div id="errorBox"></div>
+
+</div>
+
+<script src="./js/auth.js"></script>
+
+</body>
+</html>
