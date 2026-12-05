@@ -3,8 +3,9 @@
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Client Dashboard | Laundry Bubbles</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link rel="icon" href="../../img/bubbles-logo.jpg">
 
@@ -16,7 +17,7 @@
 
 <header class="client-header">
 
-    <div class="brand">
+    <div class="brand" onclick="clientDashboard()">
 
         <img
             src="../../img/bubbles-logo.jpg"
@@ -28,7 +29,7 @@
                 Laundry Bubbles
             </h2>
 
-            <p class="brand-subtitle">
+            <p>
                 Client Dashboard
             </p>
 
@@ -36,220 +37,128 @@
 
     </div>
 
-    <div
-        class="avatar"
-        id="avatarInitial">
+    <nav class="dashboard-nav">
 
-        U
+        <button onclick="clientOpenMap()">
+            Find Washer
+        </button>
 
-    </div>
+        <button onclick="clientCreateOrder()">
+            New Order
+        </button>
+
+        <button onclick="clientViewOrders()">
+            Orders
+        </button>
+
+        <button onclick="clientOpenInbox()">
+            Messages
+        </button>
+
+        <button onclick="clientOpenSettings()">
+            Settings
+        </button>
+
+    </nav>
 
 </header>
 
 <section class="glass-card dashboard-hero">
 
-    <h1 id="greeting">
-        Welcome Back
-    </h1>
+    <div>
 
-    <p>
-        Find washers, schedule pickups, track orders, manage preferences, and connect with nearby partners.
-    </p>
+        <h1 id="clientName"></h1>
+
+        <p id="clientEmail"></p>
+
+        <p id="clientStatus"></p>
+
+    </div>
 
 </section>
 
 <section class="dashboard-stats">
 
-    <div class="client-card">
+    <div class="client-card" onclick="clientViewOrders()">
+
         <h3>Active Orders</h3>
-        <span id="activeOrders">
-            0
-        </span>
+
+        <span id="activeOrders">--</span>
+
     </div>
 
-    <div class="client-card">
+    <div class="client-card" onclick="clientViewOrders()">
+
         <h3>Completed Orders</h3>
-        <span id="completedOrders">
-            0
-        </span>
+
+        <span id="completedOrders">--</span>
+
     </div>
 
-    <div class="client-card">
+    <div class="client-card" onclick="clientFavorites()">
+
         <h3>Favorite Washers</h3>
-        <span id="favoriteWashers">
-            0
-        </span>
+
+        <span id="favoriteWashers">--</span>
+
     </div>
 
-    <div class="client-card">
-        <h3>Nearby Partners</h3>
-        <span id="nearbyPartners">
-            0
-        </span>
+    <div class="client-card" onclick="clientPartners()">
+
+        <h3>Partners</h3>
+
+        <span id="partnerCount">--</span>
+
     </div>
 
 </section>
 
-<section
-    class="map-card"
-    id="miniMapContainer">
+<section class="map-card" onclick="clientOpenMap()">
 
     <div id="miniMap"></div>
-
-    <div class="mini-map-label">
-        Nearby Washers
-    </div>
-
-    <div class="mini-map-hint">
-        Open Map
-    </div>
 
 </section>
 
 <section class="client-grid">
 
-    <div
-        class="client-card"
-        onclick="clientOpenMap()">
-
-        <h3>Find a Washer</h3>
-
-        <p>
-            Browse nearby washers.
-        </p>
-
+    <div class="client-card" onclick="clientOpenMap()">
+        <h3>Find A Washer</h3>
+        <p>Browse nearby washers.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientCreateOrder()">
-
+    <div class="client-card" onclick="clientCreateOrder()">
         <h3>Create Order</h3>
-
-        <p>
-            Wash & fold, shoe cleaning, ironing and more.
-        </p>
-
+        <p>Start laundry service.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientRequestPickup()">
-
+    <div class="client-card" onclick="clientRequestPickup()">
         <h3>Request Pickup</h3>
-
-        <p>
-            Schedule pickup and delivery.
-        </p>
-
+        <p>Schedule pickup and delivery.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientViewOrders()">
-
-        <h3>My Orders</h3>
-
-        <p>
-            View current and completed orders.
-        </p>
-
-    </div>
-
-    <div
-        class="client-card"
-        onclick="clientTrackOrders()">
-
+    <div class="client-card" onclick="clientTrackOrders()">
         <h3>Track Orders</h3>
-
-        <p>
-            Monitor job progress in real time.
-        </p>
-
+        <p>Monitor active jobs.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientOpenInbox()">
-
+    <div class="client-card" onclick="clientOpenInbox()">
         <h3>Messages</h3>
-
-        <p>
-            Chat directly with washers.
-        </p>
-
+        <p>Chat with washers.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientPreferences()">
-
+    <div class="client-card" onclick="clientPreferences()">
         <h3>Laundry Preferences</h3>
-
-        <p>
-            Detergents, fabric softener, drying preferences and allergies.
-        </p>
-
+        <p>Detergents, allergies and notes.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientPartners()">
-
-        <h3>Partners</h3>
-
-        <p>
-            Drop-off locations and pickup hubs.
-        </p>
-
+    <div class="client-card" onclick="clientPartners()">
+        <h3>Partner Locations</h3>
+        <p>Drop-off and pickup sites.</p>
     </div>
 
-    <div
-        class="client-card"
-        onclick="clientFavorites()">
-
-        <h3>Favorite Washers</h3>
-
-        <p>
-            Quick access to preferred washers.
-        </p>
-
-    </div>
-
-    <div
-        class="client-card"
-        onclick="clientPayments()">
-
-        <h3>Payments</h3>
-
-        <p>
-            Saved cards, receipts and billing.
-        </p>
-
-    </div>
-
-    <div
-        class="client-card"
-        onclick="clientProfile()">
-
+    <div class="client-card" onclick="clientProfile()">
         <h3>Profile</h3>
-
-        <p>
-            Manage account information.
-        </p>
-
-    </div>
-
-    <div
-        class="client-card"
-        onclick="clientSettings()">
-
-        <h3>Settings</h3>
-
-        <p>
-            Security, notifications and account controls.
-        </p>
-
+        <p>Manage account information.</p>
     </div>
 
 </section>
@@ -261,12 +170,10 @@ src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_KEY">
 <script src="./js/client.js"></script>
 
 <script>
-
 document.addEventListener(
     "DOMContentLoaded",
     clientLoadDashboard
 );
-
 </script>
 
 </body>
