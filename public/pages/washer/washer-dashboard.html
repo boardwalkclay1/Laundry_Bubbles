@@ -3,15 +3,17 @@
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Washer Dashboard | Laundry Bubbles</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="icon" type="image/png" href="../../img/bubbles-logo.jpg">
-<link rel="apple-touch-icon" href="../../img/bubbles-logo.jpg">
-
-<meta property="og:title" content="Laundry Bubbles | Washer Dashboard">
-<meta property="og:description" content="Manage loads, pickups, earnings, services, availability and customers.">
+<meta property="og:title" content="Laundry Bubbles Washer Dashboard">
+<meta property="og:description" content="Manage requests, orders, earnings and customer communication.">
 <meta property="og:image" content="../../img/bubbles-logo.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../img/bubbles-logo.jpg">
 
 <link rel="stylesheet" href="./css/washer.css">
 
@@ -19,9 +21,22 @@
 
 <body>
 
+<div class="bubbles">
+
+    <div class="bubble bubble-up-1"></div>
+    <div class="bubble bubble-up-2"></div>
+    <div class="bubble bubble-up-3"></div>
+    <div class="bubble bubble-up-4"></div>
+
+    <div class="bubble bubble-down-1"></div>
+    <div class="bubble bubble-down-2"></div>
+    <div class="bubble bubble-down-3"></div>
+
+</div>
+
 <header class="washer-header">
 
-    <div class="brand">
+    <a class="brand" href="washer-dashboard.html">
 
         <img
             src="../../img/bubbles-logo.jpg"
@@ -33,277 +48,322 @@
                 Laundry Bubbles
             </h2>
 
-            <p class="brand-subtitle">
+            <p>
                 Washer Dashboard
             </p>
 
         </div>
 
-    </div>
+    </a>
 
-    <div
-        class="avatar"
-        id="avatarInitial">
+    <nav class="dashboard-nav">
 
-        W
+        <a href="washer-incoming.html" class="btn-primary">
+            Requests
+        </a>
 
-    </div>
+        <a href="washer-active-loads.html" class="btn-primary">
+            Active Loads
+        </a>
+
+        <a href="washer-orders.html" class="btn-primary">
+            Orders
+        </a>
+
+        <a href="../client/inbox.html" class="btn-primary">
+            Messages
+        </a>
+
+        <a href="washer-settings.html" class="btn-primary">
+            Settings
+        </a>
+
+    </nav>
 
 </header>
 
 <section class="glass-card dashboard-hero">
 
-    <h1 id="greeting">
-        Welcome Back
+    <h1 id="washerName">
+        Loading...
     </h1>
 
+    <p id="washerEmail">
+    </p>
+
+    <p id="verificationStatus">
+    </p>
+
     <p>
-        Manage orders, pickups, earnings, services, profile settings and washer availability.
+
+        Accept requests, manage active loads,
+        monitor earnings, communicate with clients
+        and grow your laundry business.
+
     </p>
 
 </section>
 
 <section class="dashboard-stats">
 
-    <div class="washer-card">
+    <a href="washer-incoming.html" class="washer-card">
 
         <h3>
             Available Orders
         </h3>
 
         <span id="availableOrders">
-            0
+            --
         </span>
 
-    </div>
+    </a>
 
-    <div class="washer-card">
+    <a href="washer-active-loads.html" class="washer-card">
 
         <h3>
             Active Loads
         </h3>
 
         <span id="activeLoads">
-            0
+            --
         </span>
 
-    </div>
+    </a>
 
-    <div class="washer-card">
+    <a href="washer-earnings.html" class="washer-card">
 
         <h3>
             Today's Earnings
         </h3>
 
         <span id="todayEarnings">
-            $0
+            --
         </span>
 
-    </div>
+    </a>
 
-    <div class="washer-card">
+    <a href="washer-reviews.html" class="washer-card">
 
         <h3>
             Rating
         </h3>
 
         <span id="washerRating">
-            0.0
+            --
         </span>
 
-    </div>
+    </a>
+
+</section>
+
+<section class="dashboard-stats">
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Weekly Earnings
+        </h3>
+
+        <span id="weekEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Monthly Earnings
+        </h3>
+
+        <span id="monthEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-earnings.html" class="washer-card">
+
+        <h3>
+            Annual Earnings
+        </h3>
+
+        <span id="yearEarnings">
+            --
+        </span>
+
+    </a>
+
+    <a href="washer-reviews.html" class="washer-card">
+
+        <h3>
+            Reviews
+        </h3>
+
+        <span id="reviewCount">
+            --
+        </span>
+
+    </a>
 
 </section>
 
 <section class="washer-grid">
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenMap()">
+    <a href="washer-map.html" class="washer-card">
 
         <h3>
             Pickup Map
         </h3>
 
         <p>
-            View nearby laundry requests.
+            Browse nearby orders.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenIncoming()">
+    <a href="washer-incoming.html" class="washer-card">
 
         <h3>
             Incoming Orders
         </h3>
 
         <p>
-            New customer requests waiting for acceptance.
+            New customer requests waiting for review.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenActiveLoads()">
+    <a href="washer-active-loads.html" class="washer-card">
 
         <h3>
             Active Loads
         </h3>
 
         <p>
-            Current loads you're washing.
+            Laundry currently being processed.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenOrders()">
+    <a href="washer-orders.html" class="washer-card">
 
         <h3>
-            All Orders
+            Order History
         </h3>
 
         <p>
-            View pending, active and completed orders.
+            View completed and cancelled orders.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenProfile()">
+    <a href="washer-profile.html" class="washer-card">
 
         <h3>
             Public Profile
         </h3>
 
         <p>
-            Update your washer profile and photos.
+            Manage customer-facing profile.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenServices()">
+    <a href="washer-services.html" class="washer-card">
 
         <h3>
-            Services
+            Services & Pricing
         </h3>
 
         <p>
-            Wash & fold, ironing, shoe cleaning and pricing.
+            Configure laundry services and pricing.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenAvailability()">
-
-        <h3>
-            Availability
-        </h3>
-
-        <p>
-            Manage service hours and work schedule.
-        </p>
-
-    </div>
-
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenLocation()">
+    <a href="washer-location.html" class="washer-card">
 
         <h3>
             Location & Radius
         </h3>
 
         <p>
-            Control your map card and service radius.
+            Service area and pickup radius.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenReviews()">
+    <a href="washer-availability.html" class="washer-card">
 
         <h3>
-            Reviews
+            Availability
         </h3>
 
         <p>
-            Customer ratings and feedback.
+            Set working hours.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenEarnings()">
+    <a href="washer-earnings.html" class="washer-card">
 
         <h3>
             Earnings
         </h3>
 
         <p>
-            Revenue, payouts and trends.
+            Daily, weekly, monthly and annual revenue.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenMessages()">
+    <a href="washer-reviews.html" class="washer-card">
 
         <h3>
-            Messages
+            Reviews
         </h3>
 
         <p>
-            Chat with clients instantly.
+            Customer feedback and ratings.
         </p>
 
-    </div>
+    </a>
 
-    <div
-        class="washer-card dashboard-action"
-        onclick="washerOpenVerification()">
+    <a href="washer-verification.html" class="washer-card">
 
         <h3>
             Verification
         </h3>
 
         <p>
-            Identity verification and account status.
+            Identity and account verification.
         </p>
 
-    </div>
+    </a>
+
+    <a href="washer-settings.html" class="washer-card">
+
+        <h3>
+            Settings
+        </h3>
+
+        <p>
+            Profile, payouts, security, notifications
+            and account management.
+        </p>
+
+    </a>
 
 </section>
-
-<footer class="washer-footer">
-
-    <span id="washerStatus">
-        Washer Mode Active
-    </span>
-
-</footer>
 
 <script src="./js/washer.js"></script>
 
 <script>
-
 document.addEventListener(
     "DOMContentLoaded",
     washerLoadDashboard
 );
-
 </script>
 
 </body>
