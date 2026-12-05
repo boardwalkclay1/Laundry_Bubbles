@@ -7,6 +7,7 @@ import {
 
 export default {
   async fetch(request, env) {
+
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
@@ -15,7 +16,11 @@ export default {
 
     try {
 
-      // REGISTER
+      /*
+      ==========================
+      REGISTER
+      ==========================
+      */
 
       if (
         request.method === "POST" &&
@@ -24,24 +29,33 @@ export default {
 
         const body = await request.json();
 
-        const id = crypto.randomUUID();
-
-        const passwordHash =
-          await hashPassword(body.password);
-
         const existing = await env.DB
-          .prepare(
-            "SELECT id FROM users WHERE email = ?"
-          )
+          .prepare(`
+            SELECT id
+            FROM users
+            WHERE email = ?
+          `)
           .bind(body.email)
           .first();
 
         if (existing) {
+
           return json({
             success: false,
             message: "Email already exists"
           }, 400);
+
         }
+
+        const id = crypto.randomUUID();
+
+        const passwordHash =
+          await hashPassword(
+            body.password
+          );
+
+        const role =
+          body.role || "client";
 
         await env.DB
           .prepare(`
@@ -61,45 +75,67 @@ export default {
             body.last_name,
             body.email,
             passwordHash,
-            "customer"
+            role
           )
           .run();
 
-        const token = await createToken({
+        const user = {
           id,
           email: body.email,
-          role: "customer"
-        });
+          role
+        };
+
+        const token =
+          await createToken(
+            user,
+            env.JWT_SECRET
+          );
 
         return json({
           success: true,
-          token
+          token,
+          user: {
+            id,
+            first_name: body.first_name,
+            last_name: body.last_name,
+            email: body.email,
+            role
+          }
         });
+
       }
 
-      // LOGIN
+      /*
+      ==========================
+      LOGIN
+      ==========================
+      */
 
       if (
         request.method === "POST" &&
         url.pathname === "/api/auth/login"
       ) {
 
-        const body = await request.json();
+        const body =
+          await request.json();
 
-        const user = await env.DB
-          .prepare(`
-            SELECT *
-            FROM users
-            WHERE email = ?
-          `)
-          .bind(body.email)
-          .first();
+        const user =
+          await env.DB
+            .prepare(`
+              SELECT *
+              FROM users
+              WHERE email = ?
+            `)
+            .bind(body.email)
+            .first();
 
         if (!user) {
+
           return json({
             success: false,
-            message: "Invalid login"
+            message: "Invalid email or password"
           }, 401);
+
         }
 
         const valid =
@@ -109,29 +145,39 @@ export default {
           );
 
         if (!valid) {
+
           return json({
             success: false,
-            message: "Invalid login"
+            message: "Invalid email or password"
           }, 401);
+
         }
 
         const token =
-          await createToken(user);
+          await createToken(
+            user,
+            env.JWT_SECRET
+          );
 
         return json({
           success: true,
           token,
           user: {
             id: user.id,
-            email: user.email,
-            role: user.role,
             first_name: user.first_name,
-            last_name: user.last_name
+            last_name: user.last_name,
+            email: user.email,
+            role: user.role
           }
         });
+
       }
 
-      // CURRENT USER
+      /*
+      ==========================
+      CURRENT USER
+      ==========================
+      */
 
       if (
         request.method === "GET" &&
@@ -139,30 +185,67 @@ export default {
       ) {
 
         const auth =
-          request.headers.get("Authorization");
+          request.headers.get(
+            "Authorization"
+          );
 
         if (!auth) {
+
           return json({
-            success: false
+            success: false,
+            message: "Unauthorized"
           }, 401);
+
         }
 
         const token =
-          auth.replace("Bearer ", "");
+          auth.replace(
+            "Bearer ",
+            ""
+          );
 
-        const user =
-          await verifyToken(token);
+        const payload =
+          await verifyToken(
+            token,
+            env.JWT_SECRET
+          );
 
-        if (!user) {
+        if (!payload) {
+
           return json({
-            success: false
+            success: false,
+            message: "Invalid token"
           }, 401);
+
         }
 
-        return json(user);
+        const user =
+          await env.DB
+            .prepare(`
+              SELECT
+                id,
+                first_name,
+                last_name,
+                email,
+                role
+              FROM users
+              WHERE id = ?
+            `)
+            .bind(payload.id)
+            .first();
+
+        return json({
+          success: true,
+          user
+        });
+
       }
 
-      // CREATE ORDER
+      /*
+      ==========================
+      CREATE ORDER
+      ==========================
+      */
 
       if (
         request.method === "POST" &&
@@ -170,27 +253,42 @@ export default {
       ) {
 
         const auth =
-          request.headers.get("Authorization");
+          request.headers.get(
+            "Authorization"
+          );
 
         if (!auth) {
+
           return json({
-            success: false
+            success: false,
+            message: "Unauthorized"
           }, 401);
+
         }
 
         const token =
-          auth.replace("Bearer ", "");
+          auth.replace(
+            "Bearer ",
+            ""
+          );
 
         const user =
-          await verifyToken(token);
+          await verifyToken(
+            token,
+            env.JWT_SECRET
+          );
 
         if (!user) {
+
           return json({
-            success: false
+            success: false,
+            message: "Invalid token"
           }, 401);
+
         }
 
-        const body = await request.json();
+        const body =
+          await request.json();
 
         const orderId =
           crypto.randomUUID();
@@ -216,8 +314,8 @@ export default {
             body.service_type,
             body.pickup_method,
             "pending",
-            body.estimated_weight,
-            body.total_price
+            body.estimated_weight || 0,
+            body.total_price || 0
           )
           .run();
 
@@ -225,9 +323,14 @@ export default {
           success: true,
           orderId
         });
+
       }
 
-      // LIST ORDERS
+      /*
+      ==========================
+      LIST MY ORDERS
+      ==========================
+      */
 
       if (
         request.method === "GET" &&
@@ -235,24 +338,38 @@ export default {
       ) {
 
         const auth =
-          request.headers.get("Authorization");
+          request.headers.get(
+            "Authorization"
+          );
 
         if (!auth) {
+
           return json({
-            success: false
+            success: false,
+            message: "Unauthorized"
           }, 401);
+
         }
 
         const token =
-          auth.replace("Bearer ", "");
+          auth.replace(
+            "Bearer ",
+            ""
+          );
 
         const user =
-          await verifyToken(token);
+          await verifyToken(
+            token,
+            env.JWT_SECRET
+          );
 
         if (!user) {
+
           return json({
-            success: false
+            success: false,
+            message: "Invalid token"
           }, 401);
+
         }
 
         const orders =
@@ -266,15 +383,21 @@ export default {
             .bind(user.id)
             .all();
 
-        return json(orders.results);
+        return json({
+          success: true,
+          orders:
+            orders.results || []
+        });
+
       }
 
       return json({
         success: false,
-        message: "Not Found"
+        message: "Endpoint not found"
       }, 404);
 
-    } catch (err) {
+    }
+    catch (err) {
 
       return json({
         success: false,
@@ -282,30 +405,54 @@ export default {
       }, 500);
 
     }
+
   }
 };
 
-function json(data, status = 200) {
+function json(
+  data,
+  status = 200
+) {
+
   return new Response(
     JSON.stringify(data),
     {
       status,
       headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "*",
-        "Access-Control-Allow-Methods": "*"
+        "Content-Type":
+          "application/json",
+
+        "Access-Control-Allow-Origin":
+          "*",
+
+        "Access-Control-Allow-Headers":
+          "Content-Type, Authorization",
+
+        "Access-Control-Allow-Methods":
+          "GET, POST, PATCH, PUT, DELETE, OPTIONS"
       }
     }
   );
+
 }
 
 function cors() {
-  return new Response(null, {
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Headers": "*",
-      "Access-Control-Allow-Methods": "*"
+
+  return new Response(
+    null,
+    {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin":
+          "*",
+
+        "Access-Control-Allow-Headers":
+          "Content-Type, Authorization",
+
+        "Access-Control-Allow-Methods":
+          "GET, POST, PATCH, PUT, DELETE, OPTIONS"
+      }
     }
-  });
+  );
+
 }
