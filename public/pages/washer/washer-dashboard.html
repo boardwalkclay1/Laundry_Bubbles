@@ -1,370 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Washer Dashboard | Laundry Bubbles</title>
 
-<meta property="og:title" content="Laundry Bubbles Washer Dashboard">
-<meta property="og:description" content="Manage requests, orders, earnings and customer communication.">
-<meta property="og:image" content="../../img/bubbles-logo.jpg">
-
+<meta name="description" content="Manage your Laundry Bubbles washer business, orders, earnings, services and account.">
+<meta property="og:title" content="Laundry Bubbles | Washer Dashboard">
+<meta property="og:description" content="Your laundry business control center.">
+<meta property="og:image" content="/img/bubbles-logo.jpg">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="../../img/bubbles-logo.jpg">
-
-<link rel="stylesheet" href="./css/washer.css">
-
+<link rel="icon" href="/img/bubbles-logo.jpg">
+<link rel="apple-touch-icon" href="/img/bubbles-logo.jpg">
+<link rel="stylesheet" href="/pages/washer/css/washer.css">
 </head>
 
 <body>
 
-<div class="bubbles">
-
+<!-- FLOATING BUBBLES -->
+<div class="bubbles" aria-hidden="true">
     <div class="bubble bubble-up-1"></div>
     <div class="bubble bubble-up-2"></div>
     <div class="bubble bubble-up-3"></div>
     <div class="bubble bubble-up-4"></div>
-
     <div class="bubble bubble-down-1"></div>
     <div class="bubble bubble-down-2"></div>
     <div class="bubble bubble-down-3"></div>
-
 </div>
 
+<!-- HEADER -->
 <header class="washer-header">
 
-    <a class="brand" href="washer-dashboard.html">
-
-        <img
-            src="../../img/bubbles-logo.jpg"
-            alt="Laundry Bubbles">
-
+    <a class="brand" href="/pages/washer/washer-dashboard.html">
+        <img src="/img/bubbles-logo.jpg" alt="Laundry Bubbles">
         <div>
-
-            <h2>
-                Laundry Bubbles
-            </h2>
-
-            <p>
-                Washer Dashboard
-            </p>
-
+            <h2>Laundry Bubbles</h2>
+            <p>Washer Control Center</p>
         </div>
-
     </a>
 
-    <nav class="dashboard-nav">
-
-        <a href="washer-incoming.html" class="btn-primary">
-            Requests
-        </a>
-
-        <a href="washer-active-loads.html" class="btn-primary">
-            Active Loads
-        </a>
-
-        <a href="washer-orders.html" class="btn-primary">
-            Orders
-        </a>
-
-        <a href="../client/inbox.html" class="btn-primary">
-            Messages
-        </a>
-
-        <a href="washer-settings.html" class="btn-primary">
-            Settings
-        </a>
-
+    <nav class="dashboard-nav" aria-label="Main navigation">
+        <a class="btn-primary" href="washer-dashboard.html" aria-current="page">Dashboard</a>
+        <a class="btn-primary" href="washer-incoming.html">Requests</a>
+        <a class="btn-primary" href="washer-active-loads.html">Active Loads</a>
+        <a class="btn-primary" href="/pages/messages.html">Messages</a>
+        <a class="btn-primary" href="/pages/settings.html">Settings</a>
     </nav>
 
 </header>
 
-<section class="glass-card dashboard-hero">
+<main class="washer-dashboard">
 
-    <h1 id="washerName">
-        Loading...
-    </h1>
+    <!-- WELCOME -->
+    <section class="glass-card dashboard-hero">
 
-    <p id="washerEmail">
-    </p>
+        <h1 id="washerName">Loading your account...</h1>
 
-    <p id="verificationStatus">
-    </p>
+        <p id="washerEmail"></p>
 
-    <p>
-
-        Accept requests, manage active loads,
-        monitor earnings, communicate with clients
-        and grow your laundry business.
-
-    </p>
-
-</section>
-
-<section class="dashboard-stats">
-
-    <a href="washer-incoming.html" class="washer-card">
-
-        <h3>
-            Available Orders
-        </h3>
-
-        <span id="availableOrders">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-active-loads.html" class="washer-card">
-
-        <h3>
-            Active Loads
-        </h3>
-
-        <span id="activeLoads">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-earnings.html" class="washer-card">
-
-        <h3>
-            Today's Earnings
-        </h3>
-
-        <span id="todayEarnings">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-reviews.html" class="washer-card">
-
-        <h3>
-            Rating
-        </h3>
-
-        <span id="washerRating">
-            --
-        </span>
-
-    </a>
-
-</section>
-
-<section class="dashboard-stats">
-
-    <a href="washer-earnings.html" class="washer-card">
-
-        <h3>
-            Weekly Earnings
-        </h3>
-
-        <span id="weekEarnings">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-earnings.html" class="washer-card">
-
-        <h3>
-            Monthly Earnings
-        </h3>
-
-        <span id="monthEarnings">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-earnings.html" class="washer-card">
-
-        <h3>
-            Annual Earnings
-        </h3>
-
-        <span id="yearEarnings">
-            --
-        </span>
-
-    </a>
-
-    <a href="washer-reviews.html" class="washer-card">
-
-        <h3>
-            Reviews
-        </h3>
-
-        <span id="reviewCount">
-            --
-        </span>
-
-    </a>
-
-</section>
-
-<section class="washer-grid">
-
-    <a href="washer-map.html" class="washer-card">
-
-        <h3>
-            Pickup Map
-        </h3>
+        <p id="verificationStatus" aria-live="polite"></p>
 
         <p>
-            Browse nearby orders.
+            Your laundry business at a glance. Manage today's
+            jobs, review earnings and keep your services up to date.
         </p>
 
-    </a>
+        <div class="dashboard-nav">
+            <a href="washer-profile.html" class="btn-secondary">My Profile</a>
+            <a href="washer-availability.html" class="btn-secondary">Availability</a>
+            <a href="/pages/notifications.html" class="btn-secondary">Notifications</a>
+        </div>
 
-    <a href="washer-incoming.html" class="washer-card">
+    </section>
 
-        <h3>
-            Incoming Orders
-        </h3>
+    <!-- PRIMARY STATS -->
+    <section class="dashboard-stats" aria-label="Today's activity">
 
-        <p>
-            New customer requests waiting for review.
-        </p>
+        <a href="washer-incoming.html" class="washer-card">
+            <h3>New Requests</h3>
+            <span id="availableOrders">--</span>
+            <p>Waiting for review</p>
+        </a>
 
-    </a>
+        <a href="washer-active-loads.html" class="washer-card">
+            <h3>Active Loads</h3>
+            <span id="activeLoads">--</span>
+            <p>Currently in progress</p>
+        </a>
 
-    <a href="washer-active-loads.html" class="washer-card">
+        <a href="washer-earnings.html" class="washer-card">
+            <h3>Today's Earnings</h3>
+            <span id="todayEarnings">--</span>
+            <p>View full earnings</p>
+        </a>
 
-        <h3>
-            Active Loads
-        </h3>
+    </section>
 
-        <p>
-            Laundry currently being processed.
-        </p>
+    <!-- WORKSPACE NAVIGATION -->
+    <section class="glass-card dashboard-workspace">
 
-    </a>
+        <h2>My Workspace</h2>
 
-    <a href="washer-orders.html" class="washer-card">
+        <p>Choose what you want to manage.</p>
 
-        <h3>
-            Order History
-        </h3>
+        <div class="workspace-tabs" role="tablist" aria-label="Washer workspace sections">
 
-        <p>
-            View completed and cancelled orders.
-        </p>
+            <button type="button" class="workspace-tab active"
+                    id="tab-jobs" role="tab" aria-selected="true"
+                    aria-controls="panel-jobs" data-panel="jobs">
+                Jobs
+            </button>
 
-    </a>
+            <button type="button" class="workspace-tab"
+                    id="tab-earnings" role="tab" aria-selected="false"
+                    aria-controls="panel-earnings" data-panel="earnings">
+                Earnings
+            </button>
 
-    <a href="washer-profile.html" class="washer-card">
+            <button type="button" class="workspace-tab"
+                    id="tab-business" role="tab" aria-selected="false"
+                    aria-controls="panel-business" data-panel="business">
+                Business
+            </button>
 
-        <h3>
-            Public Profile
-        </h3>
+            <button type="button" class="workspace-tab"
+                    id="tab-account" role="tab" aria-selected="false"
+                    aria-controls="panel-account" data-panel="account">
+                Account
+            </button>
 
-        <p>
-            Manage customer-facing profile.
-        </p>
+        </div>
 
-    </a>
+        <!-- JOBS -->
+        <div id="panel-jobs" class="workspace-panel active"
+             role="tabpanel" aria-labelledby="tab-jobs">
 
-    <a href="washer-services.html" class="washer-card">
+            <div class="washer-grid">
 
-        <h3>
-            Services & Pricing
-        </h3>
+                <a href="washer-incoming.html" class="washer-card">
+                    <h3>Incoming Orders</h3>
+                    <p>Review and accept new requests.</p>
+                </a>
 
-        <p>
-            Configure laundry services and pricing.
-        </p>
+                <a href="washer-active-loads.html" class="washer-card">
+                    <h3>Active Loads</h3>
+                    <p>Manage laundry currently being processed.</p>
+                </a>
 
-    </a>
+                <a href="washer-map.html" class="washer-card">
+                    <h3>Pickup Map</h3>
+                    <p>Browse nearby pickup requests.</p>
+                </a>
 
-    <a href="washer-location.html" class="washer-card">
+                <a href="washer-orders.html" class="washer-card">
+                    <h3>Order History</h3>
+                    <p>Review pending, completed and cancelled orders.</p>
+                </a>
 
-        <h3>
-            Location & Radius
-        </h3>
+                <a href="washer-pickup.html" class="washer-card">
+                    <h3>Pickups</h3>
+                    <p>Manage pickup details and handoffs.</p>
+                </a>
 
-        <p>
-            Service area and pickup radius.
-        </p>
+                <a href="washer-dropoff.html" class="washer-card">
+                    <h3>Returns & Drop-Offs</h3>
+                    <p>Manage laundry returns and delivery confirmation.</p>
+                </a>
 
-    </a>
+            </div>
 
-    <a href="washer-availability.html" class="washer-card">
+        </div>
 
-        <h3>
-            Availability
-        </h3>
+        <!-- EARNINGS -->
+        <div id="panel-earnings" class="workspace-panel"
+             role="tabpanel" aria-labelledby="tab-earnings" hidden>
 
-        <p>
-            Set working hours.
-        </p>
+            <div class="dashboard-stats">
 
-    </a>
+                <a href="washer-earnings.html" class="washer-card">
+                    <h3>This Week</h3>
+                    <span id="weekEarnings">--</span>
+                </a>
 
-    <a href="washer-earnings.html" class="washer-card">
+                <a href="washer-earnings.html" class="washer-card">
+                    <h3>This Month</h3>
+                    <span id="monthEarnings">--</span>
+                </a>
 
-        <h3>
-            Earnings
-        </h3>
+                <a href="washer-earnings.html" class="washer-card">
+                    <h3>This Year</h3>
+                    <span id="yearEarnings">--</span>
+                </a>
 
-        <p>
-            Daily, weekly, monthly and annual revenue.
-        </p>
+            </div>
 
-    </a>
+            <div class="washer-grid">
 
-    <a href="washer-reviews.html" class="washer-card">
+                <a href="washer-earnings.html" class="washer-card">
+                    <h3>Earnings Report</h3>
+                    <p>Daily, weekly, monthly and yearly earnings.</p>
+                </a>
 
-        <h3>
-            Reviews
-        </h3>
+                <a href="washer-payout.html" class="washer-card">
+                    <h3>Payouts</h3>
+                    <p>Review pending and completed payouts.</p>
+                </a>
 
-        <p>
-            Customer feedback and ratings.
-        </p>
+                <a href="/pages/payment-history.html" class="washer-card">
+                    <h3>Transactions</h3>
+                    <p>Payment history, fees and receipts.</p>
+                </a>
 
-    </a>
+            </div>
 
-    <a href="washer-verification.html" class="washer-card">
+        </div>
 
-        <h3>
-            Verification
-        </h3>
+        <!-- BUSINESS -->
+        <div id="panel-business" class="workspace-panel"
+             role="tabpanel" aria-labelledby="tab-business" hidden>
 
-        <p>
-            Identity and account verification.
-        </p>
+            <div class="washer-grid">
 
-    </a>
+                <a href="washer-profile.html" class="washer-card">
+                    <h3>Public Profile</h3>
+                    <p>Update your photo, bio and customer-facing details.</p>
+                </a>
 
-    <a href="washer-settings.html" class="washer-card">
+                <a href="washer-services.html" class="washer-card">
+                    <h3>Services & Pricing</h3>
+                    <p>Manage laundry services and prices.</p>
+                </a>
 
-        <h3>
-            Settings
-        </h3>
+                <a href="washer-detergents.html" class="washer-card">
+                    <h3>Detergents & Supplies</h3>
+                    <p>Set the products and care options you offer.</p>
+                </a>
 
-        <p>
-            Profile, payouts, security, notifications
-            and account management.
-        </p>
+                <a href="washer-availability.html" class="washer-card">
+                    <h3>Availability</h3>
+                    <p>Manage your weekly work schedule.</p>
+                </a>
 
-    </a>
+                <a href="washer-location.html" class="washer-card">
+                    <h3>Service Area</h3>
+                    <p>Manage your location and service radius.</p>
+                </a>
 
-</section>
+                <a href="/pages/review.html" class="washer-card">
+                    <h3>Reviews & Ratings</h3>
+                    <p>
+                        Rating: <span id="washerRating">--</span>
+                        · Reviews: <span id="reviewCount">--</span>
+                    </p>
+                </a>
 
-<script src="./js/washer.js"></script>
+            </div>
 
+        </div>
+
+        <!-- ACCOUNT -->
+        <div id="panel-account" class="workspace-panel"
+             role="tabpanel" aria-labelledby="tab-account" hidden>
+
+            <div class="washer-grid">
+
+                <a href="/pages/profile.html" class="washer-card">
+                    <h3>Personal Information</h3>
+                    <p>Manage your name, contact details and profile.</p>
+                </a>
+
+                <a href="/pages/verification.html" class="washer-card">
+                    <h3>Verification</h3>
+                    <p>Review identity verification and account status.</p>
+                </a>
+
+                <a href="/pages/settings.html" class="washer-card">
+                    <h3>Settings & Security</h3>
+                    <p>Password, notifications and account controls.</p>
+                </a>
+
+                <a href="/pages/messages.html" class="washer-card">
+                    <h3>Messages</h3>
+                    <p>Communicate with your clients.</p>
+                </a>
+
+                <a href="/pages/notifications.html" class="washer-card">
+                    <h3>Notifications</h3>
+                    <p>Orders, payments and account alerts.</p>
+                </a>
+
+                <a href="/pages/support.html" class="washer-card">
+                    <h3>Help & Support</h3>
+                    <p>Report problems and get assistance.</p>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="washer-footer">
+    <p>&copy; 2026 Laundry Bubbles</p>
+    <nav aria-label="Footer links">
+        <a href="/pages/terms.html">Terms</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/pages/support.html">Support</a>
+    </nav>
+</footer>
+
+<!-- DASHBOARD TAB CONTROLLER -->
 <script>
-document.addEventListener(
-    "DOMContentLoaded",
-    washerLoadDashboard
-);
+(function () {
+    const tabs = Array.from(document.querySelectorAll(".workspace-tab"));
+    const panels = Array.from(document.querySelectorAll(".workspace-panel"));
+
+    function activateTab(tab, focus = false) {
+        const selected = tab.dataset.panel;
+
+        tabs.forEach(button => {
+            const active = button === tab;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-selected", String(active));
+            button.tabIndex = active ? 0 : -1;
+        });
+
+        panels.forEach(panel => {
+            const active = panel.id === "panel-" + selected;
+            panel.classList.toggle("active", active);
+            panel.hidden = !active;
+        });
+
+        if (focus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+
+        tab.addEventListener("keydown", event => {
+            let next = index;
+
+            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = tabs.length - 1;
+            else return;
+
+            event.preventDefault();
+            activateTab(tabs[next], true);
+        });
+    });
+
+    if (tabs.length) activateTab(tabs[0]);
+})();
 </script>
+
+<!-- WASHER CONTROLLER -->
+<script src="/pages/washer/js/washer.js" defer></script>
+
+<!-- BUBBLE BUDDY -->
+<script type="module" src="/js/widget/widget.js"></script>
 
 </body>
 </html>
