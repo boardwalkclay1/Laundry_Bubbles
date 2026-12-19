@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Laundry Bubbles | Map</title>
+
+<meta name="description" content="Discover local Washers, Partners, and available laundry jobs.">
+<meta property="og:title" content="Explore Laundry Bubbles">
+<meta property="og:description" content="Find laundry services and drop-off locations near you.">
+<meta property="og:image" content="/img/bubbles-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+/img/bubbles-logo.jpg
+/css/maps.css
+
+https://unpkg.com/leaflet@1.9.4/dist/leaflet.css
+</head>
+
+<body>
+
+<div class="bubbles" aria-hidden="true">
+  <div class="bubble bubble-up-1"></div>
+  <div class="bubble bubble-up-2"></div>
+  <div class="bubble bubble-up-3"></div>
+  <div class="bubble bubble-down-1"></div>
+  <div class="bubble bubble-down-2"></div>
+</div>
+
+<header class="map-header">
+  /
+    /img/bubbles-logo.jpg
+    <div>
+      <h1>Laundry Bubbles</h1>
+      <p>Explore Nearby</p>
+    </div>
+  </a>
+
+  <nav aria-label="Map navigation">
+    /Dashboard</a>
+    /pages/messages.htmlMessages</a>
+    /pages/notifications.htmlAlerts</a>
+  </nav>
+</header>
+
+<main class="map-layout">
+
+  <section class="map-controls" aria-label="Map filters">
+    <h2>Discover Laundry Bubbles</h2>
+    <p>Find a Washer, explore Partner drop-off locations, or browse available laundry jobs.</p>
+
+    <div class="filters">
+      <button type="button" class="filter active" data-type="washer" aria-pressed="true">Washers</button>
+      <button type="button" class="filter" data-type="partner" aria-pressed="false">Partners</button>
+      <button type="button" class="filter" data-type="job" aria-pressed="false">Available Jobs</button>
+    </div>
+
+    <div class="search-row">
+      <input id="mapSearch" type="search" placeholder="Search names, services, or areas" aria-label="Search map locations">
+      <button id="locateButton" type="button">My Location</button>
+      <button id="refreshButton" type="button">Refresh</button>
+    </div>
+
+    <p id="mapStatus" role="status" aria-live="polite">Loading map...</p>
+  </section>
+
+  <section class="map-area" aria-label="Interactive discovery map">
+    <div id="map"></div>
+    <div id="mapFallback" hidden>
+      <h3>Map unavailable</h3>
+      <p>You can still browse the locations below and open directions.</p>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="results-heading">
+      <h2 id="resultsTitle">Nearby Washers</h2>
+      <span id="resultsCount">0 results</span>
+    </div>
+    <div id="mapResults" class="result-list"></div>
+  </section>
+
+</main>
+
+https://unpkg.com/leaflet@1.9.4/dist/leaflet.jsscript>
+/js/maps.jsscript>
+/js/widget/widget.jsscript>
+</body>
+</html>
