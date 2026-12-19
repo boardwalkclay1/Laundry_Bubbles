@@ -1,62 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Client Dashboard | Laundry Bubbles</title>
 
-<meta property="og:title" content="Laundry Bubbles Client Dashboard">
-<meta property="og:description" content="Find washers, request laundry service, track orders and manage your account.">
-<meta property="og:image" content="../../img/bubbles-logo.jpg">
+<meta name="description" content="Find local Washers, request laundry pickup, track orders, manage laundry preferences and discover Laundry Bubbles Partners.">
 
+<meta property="og:title" content="Laundry Bubbles | Client Dashboard">
+<meta property="og:description" content="Your personal laundry dashboard. Find Washers, manage orders and connect with local laundry services.">
+<meta property="og:image" content="/img/bubbles-logo.jpg">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="../../img/bubbles-logo.jpg">
+<link rel="icon" href="/img/bubbles-logo.jpg">
+<link rel="apple-touch-icon" href="/img/bubbles-logo.jpg">
 
-<link rel="stylesheet" href="./css/client.css">
-
+<link rel="stylesheet" href="/pages/client/css/client.css">
 </head>
 
 <body>
 
-<div class="bubbles">
-
+<!-- FLOATING BUBBLES -->
+<div class="bubbles" aria-hidden="true">
     <div class="bubble bubble-up-1"></div>
     <div class="bubble bubble-up-2"></div>
     <div class="bubble bubble-up-3"></div>
     <div class="bubble bubble-up-4"></div>
-
     <div class="bubble bubble-down-1"></div>
     <div class="bubble bubble-down-2"></div>
     <div class="bubble bubble-down-3"></div>
-
 </div>
 
+<!-- HEADER -->
 <header class="client-header">
 
-    <a class="brand" href="client-dashboard.html">
-
-        <img
-            src="../../img/bubbles-logo.jpg"
-            alt="Laundry Bubbles">
+    <a class="brand" href="/pages/client/client-dashboard.html">
+        <img src="/img/bubbles-logo.jpg" alt="Laundry Bubbles">
 
         <div>
-
-            <h2>
-                Laundry Bubbles
-            </h2>
-
-            <p>
-                Client Dashboard
-            </p>
-
+            <h2>Laundry Bubbles</h2>
+            <p>Client Dashboard</p>
         </div>
-
     </a>
 
-    <nav class="dashboard-nav">
+    <nav class="dashboard-nav" aria-label="Client navigation">
+
+        <a href="client-dashboard.html" class="btn-primary" aria-current="page">
+            Dashboard
+        </a>
 
         <a href="client-map.html" class="btn-primary">
             Find Washer
@@ -70,11 +63,11 @@
             Orders
         </a>
 
-        <a href="inbox.html" class="btn-primary">
+        <a href="/pages/messages.html" class="btn-primary">
             Messages
         </a>
 
-        <a href="settings.html" class="btn-primary">
+        <a href="/pages/settings.html" class="btn-primary">
             Settings
         </a>
 
@@ -82,185 +75,417 @@
 
 </header>
 
-<section class="glass-card dashboard-hero">
+<main class="client-dashboard">
 
-    <h1 id="clientName">
-        Loading...
-    </h1>
+    <!-- WELCOME -->
+    <section class="glass-card dashboard-hero">
 
-    <p id="clientEmail">
-    </p>
+        <h1 id="clientName" aria-live="polite">
+            Loading your account...
+        </h1>
 
-    <p>
+        <p id="clientEmail"></p>
 
-        Welcome back. Request pickup,
-        find a washer, track your laundry
-        and communicate directly with your service provider.
-
-    </p>
-
-</section>
-
-<section class="dashboard-stats">
-
-    <a href="client-orders.html" class="client-card">
-
-        <h3>
-            Active Orders
-        </h3>
-
-        <span id="activeOrders">
-            --
-        </span>
-
-    </a>
-
-    <a href="client-orders.html" class="client-card">
-
-        <h3>
-            Completed Orders
-        </h3>
-
-        <span id="completedOrders">
-            --
-        </span>
-
-    </a>
-
-    <a href="favorite-washers.html" class="client-card">
-
-        <h3>
-            Favorite Washers
-        </h3>
-
-        <span id="favoriteWashers">
-            --
-        </span>
-
-    </a>
-
-    <a href="partner-locations.html" class="client-card">
-
-        <h3>
-            Nearby Partners
-        </h3>
-
-        <span id="partnerCount">
-            --
-        </span>
-
-    </a>
-
-</section>
-
-<section class="client-grid">
-
-    <a href="client-map.html" class="client-card">
-
-        <h3>
-            Find A Washer
-        </h3>
+        <p id="clientStatus" aria-live="polite"></p>
 
         <p>
-            Search nearby verified washers.
+            Welcome to your Laundry Bubbles dashboard.
+            Find local Washers, request laundry services,
+            track your orders and manage your preferences.
         </p>
 
-    </a>
+        <div class="dashboard-nav">
 
-    <a href="request-pickup.html" class="client-card">
+            <a href="/pages/profile.html" class="btn-secondary">
+                My Profile
+            </a>
 
-        <h3>
-            Request Pickup
-        </h3>
+            <a href="client-preferences.html" class="btn-secondary">
+                Laundry Preferences
+            </a>
+
+            <a href="/pages/notifications.html" class="btn-secondary">
+                Notifications
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN STATS -->
+    <section class="dashboard-stats" aria-label="Your laundry activity">
+
+        <a href="client-orders.html" class="client-card">
+
+            <h3>Active Orders</h3>
+
+            <span id="activeOrders">--</span>
+
+            <p>Orders currently being processed</p>
+
+        </a>
+
+        <a href="client-orders.html" class="client-card">
+
+            <h3>Completed Orders</h3>
+
+            <span id="completedOrders">--</span>
+
+            <p>Your completed laundry history</p>
+
+        </a>
+
+        <a href="favorite-washers.html" class="client-card">
+
+            <h3>Favorite Washers</h3>
+
+            <span id="favoriteWashers">--</span>
+
+            <p>Your saved Washers</p>
+
+        </a>
+
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="glass-card dashboard-workspace">
+
+        <h2>My Laundry Hub</h2>
 
         <p>
-            Schedule laundry pickup.
+            Choose what you'd like to do. Everything you need
+            to manage your laundry is organized below.
         </p>
 
-    </a>
+        <div class="workspace-tabs" role="tablist" aria-label="Client workspace sections">
 
-    <a href="client-orders.html" class="client-card">
+            <button type="button"
+                    class="workspace-tab active"
+                    id="tab-orders"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-orders"
+                    data-panel="orders">
+                My Laundry
+            </button>
 
-        <h3>
-            My Orders
-        </h3>
+            <button type="button"
+                    class="workspace-tab"
+                    id="tab-discover"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-discover"
+                    data-panel="discover">
+                Discover
+            </button>
 
-        <p>
-            View current and previous orders.
-        </p>
+            <button type="button"
+                    class="workspace-tab"
+                    id="tab-preferences"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-preferences"
+                    data-panel="preferences">
+                Preferences
+            </button>
 
-    </a>
+            <button type="button"
+                    class="workspace-tab"
+                    id="tab-account"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-account"
+                    data-panel="account">
+                Account
+            </button>
 
-    <a href="client-order-tracking.html" class="client-card">
+        </div>
 
-        <h3>
-            Track Laundry
-        </h3>
+        <!-- MY LAUNDRY -->
+        <div id="panel-orders"
+             class="workspace-panel active"
+             role="tabpanel"
+             aria-labelledby="tab-orders">
 
-        <p>
-            Follow your laundry in real time.
-        </p>
+            <div class="client-grid">
 
-    </a>
+                <a href="request-pickup.html" class="client-card">
+                    <h3>New Laundry Order</h3>
+                    <p>
+                        Choose your services, enter instructions
+                        and schedule a pickup or drop-off.
+                    </p>
+                </a>
 
-    <a href="inbox.html" class="client-card">
+                <a href="client-orders.html" class="client-card">
+                    <h3>My Orders</h3>
+                    <p>
+                        View pending, active, completed
+                        and cancelled laundry orders.
+                    </p>
+                </a>
 
-        <h3>
-            Messages
-        </h3>
+                <a href="client-orders.html" class="client-card">
+                    <h3>Track My Laundry</h3>
+                    <p>
+                        Select an active order to view
+                        its progress and status updates.
+                    </p>
+                </a>
 
-        <p>
-            Chat with your washer.
-        </p>
+                <a href="/pages/messages.html" class="client-card">
+                    <h3>Messages</h3>
+                    <p>
+                        Communicate with your Washer
+                        about pickups, preferences and returns.
+                    </p>
+                </a>
 
-    </a>
+                <a href="/pages/payment-history.html" class="client-card">
+                    <h3>Payments & Receipts</h3>
+                    <p>
+                        Review your transactions,
+                        payment status and receipts.
+                    </p>
+                </a>
 
-    <a href="client-profile.html" class="client-card">
+            </div>
 
-        <h3>
-            My Profile
-        </h3>
+        </div>
 
-        <p>
-            Manage personal information.
-        </p>
+        <!-- DISCOVER -->
+        <div id="panel-discover"
+             class="workspace-panel"
+             role="tabpanel"
+             aria-labelledby="tab-discover"
+             hidden>
 
-    </a>
+            <div class="client-grid">
 
-    <a href="client-preferences.html" class="client-card">
+                <a href="client-map.html" class="client-card">
+                    <h3>Find a Washer</h3>
+                    <p>
+                        Browse nearby Washers and compare
+                        services, ratings, pricing and distance.
+                    </p>
+                </a>
 
-        <h3>
-            Laundry Preferences
-        </h3>
+                <a href="favorite-washers.html" class="client-card">
+                    <h3>Favorite Washers</h3>
+                    <p>
+                        Quickly find Washers you've saved
+                        for future laundry orders.
+                    </p>
+                </a>
 
-        <p>
-            Save detergent and care preferences.
-        </p>
+                <a href="partner-locations.html" class="client-card">
+                    <h3>Partner Drop-Off Locations</h3>
+                    <p>
+                        Find participating locations
+                        for laundry drop-off and collection.
+                    </p>
+                </a>
 
-    </a>
+                <a href="client-map.html" class="client-card">
+                    <h3>Neighborhood Laundry</h3>
+                    <p>
+                        Discover local Washers, including
+                        participating apartment communities.
+                    </p>
+                </a>
 
-    <a href="settings.html" class="client-card">
+                <a href="/pages/search.html" class="client-card">
+                    <h3>Search Laundry Bubbles</h3>
+                    <p>
+                        Search Washers, Partners and available services.
+                    </p>
+                </a>
 
-        <h3>
-            Settings
-        </h3>
+            </div>
 
-        <p>
-            Account, notifications and security.
-        </p>
+        </div>
 
-    </a>
+        <!-- PREFERENCES -->
+        <div id="panel-preferences"
+             class="workspace-panel"
+             role="tabpanel"
+             aria-labelledby="tab-preferences"
+             hidden>
 
-</section>
+            <div class="client-grid">
 
-<script src="./js/client.js"></script>
+                <a href="client-preferences.html" class="client-card">
+                    <h3>Laundry Preferences</h3>
+                    <p>
+                        Set your detergent, fabric softener,
+                        bleach and drying preferences.
+                    </p>
+                </a>
 
+                <a href="client-preferences.html" class="client-card">
+                    <h3>Special Care Instructions</h3>
+                    <p>
+                        Save allergy information,
+                        delicate fabric instructions and care notes.
+                    </p>
+                </a>
+
+                <a href="request-pickup.html" class="client-card">
+                    <h3>Pickup & Drop-Off</h3>
+                    <p>
+                        Choose how your laundry will be
+                        handed over and returned.
+                    </p>
+                </a>
+
+                <a href="favorite-washers.html" class="client-card">
+                    <h3>Preferred Washers</h3>
+                    <p>
+                        Manage the Washers you prefer
+                        to book again.
+                    </p>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ACCOUNT -->
+        <div id="panel-account"
+             class="workspace-panel"
+             role="tabpanel"
+             aria-labelledby="tab-account"
+             hidden>
+
+            <div class="client-grid">
+
+                <a href="/pages/profile.html" class="client-card">
+                    <h3>My Profile</h3>
+                    <p>
+                        Manage your name, contact information
+                        and personal details.
+                    </p>
+                </a>
+
+                <a href="/pages/settings.html" class="client-card">
+                    <h3>Settings & Security</h3>
+                    <p>
+                        Manage your password,
+                        notifications and account preferences.
+                    </p>
+                </a>
+
+                <a href="/pages/verification.html" class="client-card">
+                    <h3>Verification</h3>
+                    <p>
+                        Review account verification
+                        and any required information.
+                    </p>
+                </a>
+
+                <a href="/pages/notifications.html" class="client-card">
+                    <h3>Notifications</h3>
+                    <p>
+                        View order updates,
+                        messages and important account alerts.
+                    </p>
+                </a>
+
+                <a href="/pages/review.html" class="client-card">
+                    <h3>Reviews & Feedback</h3>
+                    <p>
+                        Share feedback about completed services.
+                    </p>
+                </a>
+
+                <a href="/pages/support.html" class="client-card">
+                    <h3>Help & Support</h3>
+                    <p>
+                        Report an issue or request assistance
+                        with an order or account.
+                    </p>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="client-footer">
+
+    <p>&copy; 2026 Laundry Bubbles</p>
+
+    <nav aria-label="Footer navigation">
+        <a href="/pages/terms.html">Terms</a>
+        <a href="/pages/privacy.html">Privacy</a>
+        <a href="/pages/support.html">Support</a>
+    </nav>
+
+</footer>
+
+<!-- WORKSPACE TAB CONTROLLER -->
 <script>
-document.addEventListener(
-    "DOMContentLoaded",
-    clientLoadDashboard
-);
+(function () {
+    const tabs = Array.from(document.querySelectorAll(".workspace-tab"));
+    const panels = Array.from(document.querySelectorAll(".workspace-panel"));
+
+    function activateTab(tab, focus = false) {
+        const selected = tab.dataset.panel;
+
+        tabs.forEach(button => {
+            const active = button === tab;
+
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-selected", String(active));
+            button.tabIndex = active ? 0 : -1;
+        });
+
+        panels.forEach(panel => {
+            const active = panel.id === "panel-" + selected;
+
+            panel.classList.toggle("active", active);
+            panel.hidden = !active;
+        });
+
+        if (focus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+
+        tab.addEventListener("keydown", event => {
+            let next = index;
+
+            if (event.key === "ArrowRight") {
+                next = (index + 1) % tabs.length;
+            } else if (event.key === "ArrowLeft") {
+                next = (index - 1 + tabs.length) % tabs.length;
+            } else if (event.key === "Home") {
+                next = 0;
+            } else if (event.key === "End") {
+                next = tabs.length - 1;
+            } else {
+                return;
+            }
+
+            event.preventDefault();
+            activateTab(tabs[next], true);
+        });
+    });
+
+    if (tabs.length) activateTab(tabs[0]);
+})();
 </script>
+
+<!-- CLIENT CONTROLLER -->
+<script src="/pages/client/js/client.js" defer></script>
+
+<!-- SHARED BUBBLE BUDDY WIDGET -->
+<script type="module" src="/js/widget/widget.js"></script>
 
 </body>
 </html>
