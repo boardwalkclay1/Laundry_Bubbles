@@ -22,20 +22,12 @@ function base64UrlDecode(str) {
 }
 
 export async function hashPassword(password) {
-
-    const hashBuffer =
-        await crypto.subtle.digest(
-            "SHA-256",
-            encoder.encode(password)
-        );
-
-    return Array
-        .from(new Uint8Array(hashBuffer))
-        .map(b =>
-            b.toString(16).padStart(2, "0")
-        )
-        .join("");
-
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const hash = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000 }, key, 256
+    );
+    return `pbkdf2-sha256$600000$${base64UrlEncode(salt)}$${base64UrlEncode(hash)}`;
 }
 
 export async function verifyPassword(
@@ -43,10 +35,24 @@ export async function verifyPassword(
     hash
 ){
 
-    const newHash =
-        await hashPassword(password);
-
-    return newHash === hash;
+    if (typeof hash !== "string") return false;
+    if (/^[0-9a-f]{64}$/.test(hash)) {
+        const digest = await crypto.subtle.digest("SHA-256", encoder.encode(password));
+        const legacy = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+        return legacy === hash;
+    }
+    const [algorithm, iterations, salt, expected] = hash.split("$");
+    if (algorithm !== "pbkdf2-sha256" || iterations !== "600000" || !salt || !expected) return false;
+    try {
+        const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+        const bytes = Uint8Array.from(base64UrlDecode(salt), c => c.charCodeAt(0));
+        const derived = await crypto.subtle.deriveBits(
+            { name: "PBKDF2", hash: "SHA-256", salt: bytes, iterations: 600000 }, key, 256
+        );
+        return base64UrlEncode(derived) === expected;
+    } catch {
+        return false;
+    }
 
 }
 
@@ -62,9 +68,6 @@ export async function createToken(
 
     const payload = {
         id: user.id,
-        email: user.email,
-        role: user.role,
-
         exp:
             Math.floor(
                 Date.now() / 1000
@@ -172,7 +175,7 @@ export async function verifyToken(
             );
 
         if(
-            decoded.exp <
+            !Number.isFinite(decoded.exp) || decoded.exp <=
             Math.floor(Date.now()/1000)
         ){
             return null;

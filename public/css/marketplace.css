@@ -1,0 +1,20 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #23314c; background: #f3f7ff; }
+body { margin: 0; }
+header { background: #173c70; color: white; padding: 1rem; }
+header a { color: white; }
+main, .register-card { max-width: 900px; margin: auto; padding: 1rem; }
+section, .card, .register-card { background: white; padding: 1rem; border-radius: 12px; margin: 1rem 0; box-shadow: 0 2px 12px #1632571a; }
+.register-card { margin: 2rem auto; }
+.logo { width: 90px; }
+label { display: block; margin-top: .8rem; }
+input, select, textarea, button { font: inherit; padding: .6rem; margin-top: .3rem; max-width: 100%; box-sizing: border-box; }
+input:not([type=checkbox]), textarea, select { width: 100%; }
+button, .button { display: inline-block; background: #235dae; color: white; border: 0; border-radius: 6px; cursor: pointer; padding: .7rem 1rem; margin: .4rem .3rem .4rem 0; text-decoration: none; }
+button:disabled { opacity: .5; cursor: wait; }
+a { color: #17529c; }
+header a { color: white; }
+.muted { color: #53647b; }
+.error { color: #a02720; white-space: pre-wrap; }
+.service-row { display: grid; grid-template-columns: 1fr 8rem; gap: .6rem; align-items: end; }
+.order { border-top: 1px solid #d5deeb; padding: 1rem 0; overflow-wrap: anywhere; }
+iframe { border: 0; width: 100%; height: 300px; }

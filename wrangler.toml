@@ -4,7 +4,12 @@ main = "src/worker.js"
 
 compatibility_date = "2026-12-02"
 
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
 [[d1_databases]]
-binding = "db-bubbles"
+binding = "DB"
 database_name = "bubbles"
 database_id = "f04f3624-d4bb-4615-9b37-1f716a073fae"
