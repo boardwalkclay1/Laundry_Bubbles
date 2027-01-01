@@ -1,51 +1,9 @@
-const $ = selector => document.querySelector(selector);
-const token = localStorage.getItem("token");
-const message = $("#message");
 let user, config, selectedWasher;
 const labels = {
   washing: "Washing", pickup: "Pickup", dropoff: "Drop-off",
   folding: "Folding", shoe_cleaning: "Shoe cleaning", sewing: "Sewing"
 };
 const money = cents => `$${(cents / 100).toFixed(2)}`;
-
-function say(text, isError = false) {
-  message.textContent = text;
-  message.className = isError ? "error" : "";
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(`/api/${path}`, {
-    ...options,
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
-  const data = await response.json();
-  if (response.status === 401) {
-    localStorage.removeItem("token");
-    location.href = "/pages/login.html";
-    throw new Error("Please sign in again.");
-  }
-  if (!response.ok) throw new Error(data.message || "Request failed");
-  return data;
-}
-
-function element(tag, text, parent) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (parent) parent.append(node);
-  return node;
-}
-
-function button(parent, text, action) {
-  const node = element("button", text, parent);
-  node.type = "button";
-  node.addEventListener("click", async () => {
-    node.disabled = true;
-    try { await action(); } catch (error) { say(error.message, true); }
-    finally { node.disabled = false; }
-  });
-  return node;
-}
 
 document.querySelectorAll(".location").forEach(node => {
   node.addEventListener("click", () => {
@@ -58,11 +16,6 @@ document.querySelectorAll(".location").forEach(node => {
     }, error => say(`Location unavailable: ${error.message}`, true));
   });
 });
-
-$("#logout").onclick = () => {
-  localStorage.removeItem("token");
-  location.href = "/pages/login.html";
-};
 
 async function loadProfile() {
   const result = await api("marketplace/profile");
@@ -189,6 +142,9 @@ async function loadOrders() {
     element("p", order.items.map(i => `${labels[i.service]} × ${i.quantity} at ${money(i.price_cents)}`).join(" · "), card);
     element("p", `Total: ${money(order.total_cents)} · Platform fee: ${money(order.fee_cents)} · Washer payout: ${money(order.washer_cents)}`, card);
     element("p", `Pickup: ${order.pickup_address}${order.notes ? ` · Notes: ${order.notes}` : ""}`, card);
+    const chat = element("a", "Messages", card);
+    chat.href = `/pages/messages.html?order=${encodeURIComponent(order.id)}`;
+    chat.className = "button";
     if (user.role === "washer" && order.status === "pending") {
       button(card, "Accept", () => updateOrder(order.id, "status", { status: "accepted" }));
       if (order.payment_status === "unpaid") button(card, "Decline", () => updateOrder(order.id, "status", { status: "declined" }));
@@ -235,7 +191,7 @@ async function loadOrders() {
 $("#refresh").onclick = () => loadOrders().catch(error => say(error.message, true));
 
 async function start() {
-  if (!token) { location.href = "/pages/login.html"; return; }
+  if (!token) return;
   try {
     user = (await api("users/me")).user;
     config = await api("marketplace/config");

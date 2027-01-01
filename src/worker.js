@@ -5,6 +5,8 @@ import {
   verifyPassword
 } from "./auth.js";
 import { marketplace } from "./marketplace.js";
+import { comms } from "./comms.js";
+import { allow, secure } from "./security.js";
 
 /*
 ========================================
@@ -45,7 +47,10 @@ const validEmail = email =>
 
 async function readBody(request) {
   try {
-    const body = await request.json();
+    if (Number(request.headers.get("Content-Length")) > 16384) return null;
+    const raw = await request.text();
+    if (raw.length > 16384) return null;
+    const body = JSON.parse(raw);
     return body && typeof body === "object" &&
       !Array.isArray(body) ? body : null;
   } catch {
@@ -404,6 +409,11 @@ async function register(request, env) {
     return error("Password must be 12 to 128 characters");
   }
 
+  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  if (!await allow(env.DB, "register", ip, 5, 3600)) {
+    return error("Too many sign-ups. Please try again later", 429);
+  }
+
   const requestedRole = normalizeRole(body.role || "client");
 
   // Never allow public registration as admin.
@@ -482,6 +492,13 @@ async function login(request, env) {
   }
 
   const email = body.email.trim().toLowerCase();
+
+  // Keyed by address as well as email so others cannot lock an account out.
+  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  if (!await allow(env.DB, "login-ip", ip, 50, 900) ||
+      !await allow(env.DB, "login", `${ip}:${email}`, 10, 900)) {
+    return error("Too many attempts. Please wait 15 minutes", 429);
+  }
 
   const user = await env.DB.prepare(`
     SELECT *
@@ -669,10 +686,19 @@ MAIN WORKER
 
 export default {
   async fetch(request, env) {
+    const response = await route(request, env);
+    return secure(response, new URL(request.url).pathname);
+  }
+};
+
+async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     if (!path.startsWith("/api/")) {
+      if (/^\/pages\/client\/inbox(\.html)?$/.test(path)) {
+        return Response.redirect(new URL("/pages/messages.html", url), 302);
+      }
       if (/^\/pages\/(?:client|washer)\/[^/]+$/.test(path)) {
         return Response.redirect(new URL("/pages/marketplace.html", url), 302);
       }
@@ -697,10 +723,24 @@ export default {
         return error("Authentication configuration unavailable", 503);
       }
 
-      const marketResponse = await marketplace(request, env, url, {
-        authenticate, json, error, readBody
-      });
-      if (marketResponse) return marketResponse;
+      const helpers = { authenticate, json, error, readBody };
+
+      if (path === "/api/health" && request.method === "GET") {
+        // Fails with 500 when migrations have not been applied.
+        await env.DB.prepare("SELECT 1 FROM lb_orders, lb_messages, lb_rate_limits LIMIT 1").first();
+        return json({ success: true });
+      }
+
+      if (path === "/api/marketplace/orders" && request.method === "POST") {
+        const user = await authenticate(request, env);
+        if (user && !await allow(env.DB, "order", user.id, 20, 3600)) {
+          return error("Too many requests. Please try again later", 429);
+        }
+      }
+
+      const handled = await marketplace(request, env, url, helpers) ||
+        await comms(request, env, url, helpers);
+      if (handled) return handled;
 
       // MAP DISCOVERY
       if (request.method === "GET" &&
@@ -743,5 +783,4 @@ export default {
 
       return error("Internal server error", 500);
     }
-  }
-};
+}

@@ -1,104 +1,32 @@
-const Notifications = {
+let newest = 0;
 
-    async init() {
+async function loadNotifications() {
+  const { notifications } = await api("comms/notifications");
+  const list = $("#notifications");
+  list.replaceChildren();
+  newest = notifications[0]?.id || 0;
+  if (!notifications.length) element("p", "Nothing yet.", list);
+  for (const item of notifications) {
+    const row = element("div", "", list);
+    row.className = item.is_read ? "order" : "order unread";
+    const link = element("a", item.body, row);
+    const id = encodeURIComponent(item.ref_id);
+    link.href = item.kind === "message" ? `/pages/messages.html?order=${id}`
+      : item.kind === "support" ? `/pages/support.html?ticket=${id}`
+        : "/pages/marketplace.html";
+    element("p", when(item.created_at), row).className = "muted";
+  }
+}
 
-        await this.loadStats();
-        await this.loadNotifications();
+$("#readAll").addEventListener("click", async () => {
+  try {
+    await api("comms/notifications/read", { method: "POST", body: { through: newest } });
+    await loadNotifications();
+    $("#notificationCount").textContent = "";
+    $("#messageCount").textContent = "";
+  } catch (error) {
+    say(error.message, true);
+  }
+});
 
-    },
-
-    async loadStats() {
-
-        try {
-
-            const data =
-                await API.get(
-                    "/api/notifications/stats"
-                );
-
-            document.getElementById(
-                "unreadCount"
-            ).textContent =
-                data.unread || 0;
-
-            document.getElementById(
-                "messageCount"
-            ).textContent =
-                data.messages || 0;
-
-            document.getElementById(
-                "orderNotificationCount"
-            ).textContent =
-                data.orders || 0;
-
-            document.getElementById(
-                "paymentNotificationCount"
-            ).textContent =
-                data.payments || 0;
-
-        } catch(err){
-
-            console.error(err);
-
-        }
-
-    },
-
-    async loadNotifications() {
-
-        try {
-
-            const data =
-                await API.get(
-                    "/api/notifications"
-                );
-
-            const container =
-                document.getElementById(
-                    "notificationsList"
-                );
-
-            if(!container) return;
-
-            container.innerHTML = "";
-
-            data.notifications.forEach(
-                notification => {
-
-                    container.innerHTML += `
-
-                    <div class="client-card">
-
-                        <h3>
-                            ${notification.title}
-                        </h3>
-
-                        <p>
-                            ${notification.message}
-                        </p>
-
-                        <small>
-                            ${notification.created_at}
-                        </small>
-
-                    </div>
-
-                    `;
-
-                }
-            );
-
-        } catch(err){
-
-            console.error(err);
-
-        }
-
-    }
-
-};
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => Notifications.init()
-);
+if (token) poll(loadNotifications, 20000);

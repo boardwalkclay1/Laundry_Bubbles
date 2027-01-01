@@ -18,3 +18,10 @@ header a { color: white; }
 .service-row { display: grid; grid-template-columns: 1fr 8rem; gap: .6rem; align-items: end; }
 .order { border-top: 1px solid #d5deeb; padding: 1rem 0; overflow-wrap: anywhere; }
 iframe { border: 0; width: 100%; height: 300px; }
+[hidden] { display: none !important; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: .5rem; }
+.badge:not(:empty) { background: #c9302c; color: white; border-radius: 1rem; padding: 0 .45rem; margin-left: .3rem; font-size: .8rem; }
+.log { max-height: 55vh; overflow-y: auto; }
+.bubble { background: #eef2f9; border-radius: 12px; padding: .6rem .8rem; margin: .5rem 2rem .5rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.mine { background: #dcebff; margin: .5rem 0 .5rem 2rem; }
+.unread a { font-weight: 700; }
