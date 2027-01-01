@@ -1,101 +1,49 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-
-<title>
-Support
-</title>
-
-<link rel="stylesheet"
-href="css/messages.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Laundry Bubbles</title>
+  <link rel="icon" href="/img/bubbles-logo.jpg">
+  <link rel="stylesheet" href="/css/marketplace.css">
+  <script src="/js/app.js" defer></script>
+  <script src="/js/support.js" defer></script>
 </head>
-
 <body>
-
-<header class="messages-header">
-
-<a class="brand" href="/">
-
-<img src="img/bubbles-logo.jpg">
-
-<h2>
-Laundry Bubbles
-</h2>
-
-</a>
-
+<header>
+  <strong>Laundry Bubbles</strong>
+  <nav>
+    <a href="/pages/marketplace.html">Marketplace</a>
+    <a href="/pages/messages.html">Messages <span id="messageCount" class="badge"></span></a>
+    <a href="/pages/notifications.html">Notifications <span id="notificationCount" class="badge"></span></a>
+    <a href="/pages/support.html">Support</a>
+    <button id="logout" type="button">Sign out</button>
+  </nav>
 </header>
-
-<section class="glass-card">
-
-<h1>
-Support Center
-</h1>
-
-<p>
-
-Need help?
-Contact support,
-report issues,
-appeal reviews,
-or request assistance.
-
-</p>
-
-</section>
-
-<form
-id="supportForm"
-class="glass-card">
-
-<input
-id="supportSubject"
-placeholder="Subject">
-
-<select
-id="supportCategory">
-
-<option>
-Order Issue
-</option>
-
-<option>
-Payment Issue
-</option>
-
-<option>
-Account Problem
-</option>
-
-<option>
-Verification
-</option>
-
-</select>
-
-<textarea
-id="supportMessage"
-placeholder="Describe your issue">
-
-</textarea>
-
-<button
-class="btn-primary">
-
-Submit Ticket
-
-</button>
-
-</form>
-
-<section
-id="ticketsList"
-class="client-grid">
-
-</section>
-
-<script src="/js/support.js"></script>
-
+<main>
+  <h1>Support</h1>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="conversation" hidden>
+    <h2 id="subjectTitle"></h2>
+    <div id="log" class="log"></div>
+    <form id="reply">
+      <label>Reply<textarea id="replyBody" maxlength="2000" required></textarea></label>
+      <button type="submit">Send reply</button>
+      <button type="button" id="toggle"></button>
+    </form>
+  </section>
+  <section>
+    <h2>New ticket</h2>
+    <form id="create">
+      <label>Subject<input id="subject" maxlength="150" required></label>
+      <label>How can we help?<textarea id="details" maxlength="2000" required></textarea></label>
+      <button type="submit">Open ticket</button>
+    </form>
+  </section>
+  <section>
+    <h2>Tickets</h2>
+    <div id="tickets">Loading…</div>
+  </section>
+</main>
 </body>
 </html>

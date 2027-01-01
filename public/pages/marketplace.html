@@ -6,10 +6,20 @@
   <title>Laundry Bubbles Marketplace</title>
   <link rel="icon" href="/img/bubbles-logo.jpg">
   <link rel="stylesheet" href="/css/marketplace.css">
+  <script src="/js/app.js" defer></script>
   <script src="/js/marketplace.js" defer></script>
 </head>
 <body>
-<header><strong>Laundry Bubbles</strong> <span id="identity"></span> <button id="logout" type="button">Sign out</button></header>
+<header>
+  <strong>Laundry Bubbles</strong> <span id="identity"></span>
+  <nav>
+    <a href="/pages/marketplace.html">Marketplace</a>
+    <a href="/pages/messages.html">Messages <span id="messageCount" class="badge"></span></a>
+    <a href="/pages/notifications.html">Notifications <span id="notificationCount" class="badge"></span></a>
+    <a href="/pages/support.html">Support</a>
+    <button id="logout" type="button">Sign out</button>
+  </nav>
+</header>
 <main>
   <h1>Marketplace</h1>
   <p id="message" role="status" aria-live="polite"></p>

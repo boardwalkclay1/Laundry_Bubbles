@@ -21,13 +21,16 @@ function base64UrlDecode(str) {
     return atob(str);
 }
 
+// Production Workers reject PBKDF2 above 100,000 iterations (local dev does not).
+const ITERATIONS = 100000;
+
 export async function hashPassword(password) {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
     const hash = await crypto.subtle.deriveBits(
-        { name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000 }, key, 256
+        { name: "PBKDF2", hash: "SHA-256", salt, iterations: ITERATIONS }, key, 256
     );
-    return `pbkdf2-sha256$600000$${base64UrlEncode(salt)}$${base64UrlEncode(hash)}`;
+    return `pbkdf2-sha256$${ITERATIONS}$${base64UrlEncode(salt)}$${base64UrlEncode(hash)}`;
 }
 
 export async function verifyPassword(
@@ -42,12 +45,12 @@ export async function verifyPassword(
         return legacy === hash;
     }
     const [algorithm, iterations, salt, expected] = hash.split("$");
-    if (algorithm !== "pbkdf2-sha256" || iterations !== "600000" || !salt || !expected) return false;
+    if (algorithm !== "pbkdf2-sha256" || iterations !== String(ITERATIONS) || !salt || !expected) return false;
     try {
         const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
         const bytes = Uint8Array.from(base64UrlDecode(salt), c => c.charCodeAt(0));
         const derived = await crypto.subtle.deriveBits(
-            { name: "PBKDF2", hash: "SHA-256", salt: bytes, iterations: 600000 }, key, 256
+            { name: "PBKDF2", hash: "SHA-256", salt: bytes, iterations: ITERATIONS }, key, 256
         );
         return base64UrlEncode(derived) === expected;
     } catch {

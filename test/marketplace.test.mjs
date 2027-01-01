@@ -7,7 +7,9 @@ import { createToken, hashPassword, verifyPassword } from "../src/auth.js";
 
 function database() {
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync(new URL("../migrations/0001_marketplace.sql", import.meta.url), "utf8"));
+  for (const file of ["0001_marketplace.sql", "0002_communications.sql"]) {
+    sqlite.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
+  }
   const wrap = sql => {
     let args = [];
     return {

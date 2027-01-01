@@ -46,18 +46,39 @@ payout. Rejected payment submissions can be resubmitted. Refunds, disputes,
 processor fees, payment reconciliation records, and cancellation after
 acceptance require manual handling.
 
+## Messaging, notifications, and support
+
+- Each order has a chat between its customer and washer. Admins can read and
+  reply. Declined and cancelled orders are read-only.
+- In-app notifications cover new orders, status, payment and payout changes,
+  messages, and support replies.
+- Support tickets go to admins, who can reply and close them.
+
+Delivery is in-app only and uses polling while the page is visible: chat every
+5 seconds, tickets every 15, and badges every 20. There is no email, SMS, or
+push delivery.
+
+## Operations
+
+- Apply every migration before deploying. `GET /api/health` fails until the
+  tables exist.
+- The app must be served by the Worker. A static-only host, such as the Vercel
+  preview connected to this repository, has no `/api`.
+- Sign-up, sign-in, order, message, and support requests are rate limited in D1.
+- Production Workers reject PBKDF2 above 100,000 iterations. Password hashing
+  may also exceed the Workers Free CPU limit, so verify sign-in on your plan.
+
 ## Current limitations
 
 The marketplace is a new, consolidated flow. Legacy client and washer pages
 redirect to it when served by the Worker; other legacy pages are prototypes and
-are not integrated. Messaging, notifications, scheduling, reviews, verification,
-partner accounts, refunds, and automatic payments/payouts are not implemented
-in the marketplace. Washer coordinates are stored rounded to two decimal
+are not integrated. Scheduling, reviews, verification, password recovery,
+partner accounts, refunds, and automatic payments/payouts are not implemented. Washer coordinates are stored rounded to two decimal
 places, so distance and map markers are approximate. The map uses an
 OpenStreetMap embed after selecting a washer.
 
 This is not yet a production-ready marketplace: operational controls such as
-rate limiting, account recovery, identity checks, audit logs, payment
+account recovery, identity checks, audit logs, payment
 reconciliation, and a full review of the existing deployment and database are
 still needed. Never treat a customer-submitted transaction ID as proof of
 payment.
@@ -65,5 +86,5 @@ payment.
 Run the Worker lifecycle tests with Node.js 24 or newer:
 
 ```sh
-node --test test/marketplace.test.mjs
+node --test test/*.test.mjs
 ```
