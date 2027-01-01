@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laundry Bubbles Marketplace</title>
+  <link rel="icon" href="/img/bubbles-logo.jpg">
+  <link rel="stylesheet" href="/css/marketplace.css">
+  <script src="/js/marketplace.js" defer></script>
+</head>
+<body>
+<header><strong>Laundry Bubbles</strong> <span id="identity"></span> <button id="logout" type="button">Sign out</button></header>
+<main>
+  <h1>Marketplace</h1>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="washerProfile" hidden>
+    <h2>Washer profile and prices</h2>
+    <p class="muted">Set flat prices per unit. Your location is rounded to two decimal places and shown on the map; do not use a location you do not want shared.</p>
+    <form id="profileForm">
+      <label>About your services<textarea id="bio" maxlength="500"></textarea></label>
+      <button type="button" class="location">Use my location</button>
+      <label>Latitude<input id="profileLat" type="number" step="any" min="-90" max="90" required></label>
+      <label>Longitude<input id="profileLon" type="number" step="any" min="-180" max="180" required></label>
+      <div id="servicePrices"></div>
+      <label><input id="available" type="checkbox"> Available for new requests</label>
+      <button type="submit">Save profile</button>
+    </form>
+  </section>
+  <section id="discovery" hidden>
+    <h2>Find a washer</h2>
+    <p class="muted">Locations on the map are approximate, not live tracking.</p>
+    <form id="searchForm">
+      <button type="button" class="location">Use my location</button>
+      <label>Latitude<input id="searchLat" type="number" step="any" min="-90" max="90" required></label>
+      <label>Longitude<input id="searchLon" type="number" step="any" min="-180" max="180" required></label>
+      <label>Search radius in miles (1–60)<input id="radius" type="number" min="1" max="60" value="50" required></label>
+      <button type="submit">Find washers</button>
+    </form>
+    <div id="washers"></div>
+    <iframe id="map" title="Approximate washer location" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+    <form id="orderForm" hidden>
+      <h3 id="orderTitle"></h3>
+      <div id="orderServices"></div>
+      <p id="orderTotal"></p>
+      <label>Pickup address<input id="address" maxlength="500" required></label>
+      <label>Instructions<textarea id="notes" maxlength="1000"></textarea></label>
+      <p class="muted">The washer must accept before payment. The platform retains 7% of the total; payment and washer payout are reconciled manually.</p>
+      <button type="submit">Request service</button>
+    </form>
+  </section>
+  <section>
+    <h2>Orders</h2>
+    <button id="refresh" type="button">Refresh orders</button>
+    <div id="orders">Loading…</div>
+  </section>
+</main>
+</body>
+</html>

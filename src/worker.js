@@ -4,6 +4,7 @@ import {
   hashPassword,
   verifyPassword
 } from "./auth.js";
+import { marketplace } from "./marketplace.js";
 
 /*
 ========================================
@@ -501,6 +502,12 @@ async function login(request, env) {
     return error("Invalid email or password", 401);
   }
 
+  if (/^[0-9a-f]{64}$/.test(user.password_hash)) {
+    const upgraded = await hashPassword(body.password);
+    await env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?")
+      .bind(upgraded, user.id, user.password_hash).run();
+  }
+
   const safeUser = publicUser(user);
 
   const token = await createToken(
@@ -665,6 +672,13 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    if (!path.startsWith("/api/")) {
+      if (/^\/pages\/(?:client|washer)\/[^/]+$/.test(path)) {
+        return Response.redirect(new URL("/pages/marketplace.html", url), 302);
+      }
+      return env.ASSETS ? env.ASSETS.fetch(request) : new Response("Not found", { status: 404 });
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
@@ -683,38 +697,43 @@ export default {
         return error("Authentication configuration unavailable", 503);
       }
 
+      const marketResponse = await marketplace(request, env, url, {
+        authenticate, json, error, readBody
+      });
+      if (marketResponse) return marketResponse;
+
       // MAP DISCOVERY
       if (request.method === "GET" &&
           path === "/api/maps/discover") {
-        return handleMapDiscovery(request, env, url);
+        return await handleMapDiscovery(request, env, url);
       }
 
       // AUTHENTICATION
       if (request.method === "POST" &&
           path === "/api/auth/register") {
-        return register(request, env);
+        return await register(request, env);
       }
 
       if (request.method === "POST" &&
           path === "/api/auth/login") {
-        return login(request, env);
+        return await login(request, env);
       }
 
       // USERS
       if (request.method === "GET" &&
           path === "/api/users/me") {
-        return currentUser(request, env);
+        return await currentUser(request, env);
       }
 
       // ORDERS
       if (request.method === "POST" &&
           path === "/api/orders") {
-        return createOrder(request, env);
+        return await createOrder(request, env);
       }
 
       if (request.method === "GET" &&
           path === "/api/orders") {
-        return listOrders(request, env);
+        return await listOrders(request, env);
       }
 
       return error("Endpoint not found", 404);

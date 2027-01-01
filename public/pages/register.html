@@ -6,7 +6,7 @@
 <title>Create Account | Laundry Bubbles</title>
 
 <link rel="icon" href="/img/bubbles-logo.jpg">
-<link rel="stylesheet" href="./css/auth.css">
+<link rel="stylesheet" href="/css/marketplace.css">
 </head>
 <body>
 
@@ -40,6 +40,8 @@
             type="password"
             id="password"
             placeholder="Password"
+            minlength="12"
+            maxlength="128"
             required>
 
         <select id="role">
@@ -50,10 +52,6 @@
 
             <option value="washer">
                 Washer
-            </option>
-
-            <option value="partner">
-                Partner
             </option>
 
         </select>
@@ -68,7 +66,8 @@
 
 </div>
 
-<script src="./js/auth.js"></script>
+<p><a href="/pages/login.html">Already have an account? Sign in</a></p>
+<script src="/js/auth.js" defer></script>
 
 </body>
 </html>
